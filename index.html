@@ -80,7 +80,7 @@ h1,h2,h3{font-family:var(--font);font-weight:900;line-height:1.04;margin:0;lette
 .topbar-inner .brandmark{order:2;}
 .brandmark{display:flex;align-items:center;text-decoration:none;}
 .brandmark{font-family:var(--font);font-weight:900;font-size:17px;letter-spacing:.04em;color:var(--accent);line-height:1;}
-.brandmark svg{display:block;width:19px;height:19px;transition:transform .25s var(--ease);}
+.brandmark svg{display:block;position:relative;top:-1px;width:19px;height:19px;transition:transform .25s var(--ease);}
 .brandmark:hover svg{transform:rotate(-10deg);}
 .topnav{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-family:var(--font);font-weight:500;font-size:17px;line-height:1;}
 .topnav a{text-decoration:none;color:var(--ink);padding:4px 0;position:relative;font-weight:900;text-transform:uppercase;letter-spacing:.04em;}
@@ -95,7 +95,8 @@ h1,h2,h3{font-family:var(--font);font-weight:900;line-height:1.04;margin:0;lette
 
 /* ============ ABOUT ============ */
 #about{padding:clamp(16px, 3.6vh, 48px) 0 0;scroll-margin-top:var(--header);}
-#about .about-row{margin-top:5px;}   /* about / contact / download nudged down 5px */
+#about .about-row{margin-top:8px;}   /* about / contact / download nudged down 10px in total (2px comes from the headline nudge) */
+.headline .wide{padding-top:2px;}   /* rotating headline nudged down 2px */
 .about-row{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;}
 .about-row h2{position:relative;display:inline-block;font-size:21px;margin-bottom:14px;}
 #contact{scroll-margin-top:var(--header);}
@@ -752,6 +753,13 @@ body.show-index #trailCanvas{display:none;}
     addEventListener('resize', align);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
   })();
+
+  /* ---------- Brandmark: always back to the very top (and off the Index page) ---------- */
+  document.querySelector('.brandmark').addEventListener('click', function(e){
+    e.preventDefault();
+    if (location.hash){ history.pushState('', document.title, location.pathname + location.search); route(); }
+    scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   /* ---------- Rotating role word ---------- */
   var roles = ['social impact', 'graphic design', 'communications', 'motion & animation'];
