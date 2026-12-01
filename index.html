@@ -414,12 +414,16 @@ body.show-index #trailCanvas{display:none;}
 }
 @media (max-width:440px){ .tile-overlay p{display:none;} .tile-overlay .tile-meta{margin-top:auto;} }
 @media (hover:none){
-  /* touch screens: show the title strip so tiles aren't mystery boxes */
-  .tile-overlay{opacity:1;background:linear-gradient(to top, rgba(31,51,46,.95) 0, rgba(31,51,46,.95) 38%, rgba(31,51,46,0) 38%);justify-content:flex-end;}
-  .tile-overlay p{display:none;}
-  .tile-overlay .tile-meta{margin-top:0;}
-  .tile--rose .tile-overlay{background:linear-gradient(to top, rgba(197,104,138,.95) 0, rgba(197,104,138,.95) 38%, rgba(197,104,138,0) 38%);}
+  /* touch screens: a title strip that grows to fit its text, so tiles aren't mystery boxes */
+  .tile-overlay{opacity:1;background:none;justify-content:flex-end;padding:0;gap:0;}
+  .tile-overlay p,.tile-overlay .tag-2{display:none;}
+  .tile-overlay h3,.tile-overlay .tile-meta{margin:0;background:rgba(31,51,46,.95);padding:0 12px;}
+  .tile-overlay h3{font-size:13px;padding-top:10px;padding-bottom:4px;}
+  .tile-overlay .tile-meta{font-size:10px;padding-bottom:10px;}
+  .tile--rose .tile-overlay{background:none;}
+  .tile--rose .tile-overlay h3,.tile--rose .tile-overlay .tile-meta{background:rgba(197,104,138,.95);}
 }
+
 </style>
 </head>
 <body>
@@ -563,30 +567,30 @@ body.show-index #trailCanvas{display:none;}
   var STILL = {};   // per-illustration freeze time for SMIL art under reduced motion (none needed now)   // seconds into the loop to freeze at when reduced motion is on
   function art(k){ return '<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-still="' + (STILL[k] || 2.5) + '">' + ART[k] + '</svg>'; }
   var REAL = [
-    { title: "Catalyst Mobility", tag: "Multimedia Intern", media: art("catalyst"),
-      desc: "Graphic design, video, and motion for a clean transportation nonprofit, following a rebrand that reflects its expanding national & global mission." },
-    { title: "Human Rights First", tag: "Communications Intern", media: art("hrf"),
-      desc: "Visual communications and mission driven storytelling for a nonprofit dedicated to defending human rights and democracy worldwide." },
-    { title: "Canopy by Hilton", tag: "Marketing Administrator", media: art("hotel"),
-      desc: "Marketing and branded visuals supporting the rebrand of Hilton’s lifestyle hospitality brand as it expands into new markets." },
-    { title: "Advanced Fresh Concepts", tag: "Digital Media Intern", media: art("sushi"),
-      desc: "Digital media and editorial design for the nation’s largest franchisor of supermarket-based sushi bars at the intersection of food service and retail." },
-    { title: "Myanmar: An Ongoing Crisis", tag: "December 2025<br>CUNY Queens College", media: art("laptop"),
-      desc: "An interdisciplinary senior thesis translating political research & critical analysis into an interactive, visually driven web experience." },
-    { title: "Ubiq", tag: "UX/UI & Product Lab Intern", media: art("phone"),
-      desc: "UX/UI design and product development for an emerging tech startup reimagining digital interaction through spatial & social media." },
-    { title: "Asian American Voices Journal", tag: "May 2025", media: art("article"),
-      desc: "Political commentary through a series of mixed-media posters published by CUNY LaGuardia, showcasing student artistic and literary works." },
-    { title: "Fellows for Two", tag: "Art Fellow", media: art("magazine"),
-      desc: "An exploration of human emotions through eccentric & maximalist digital poster design, published within an independent creative community." },
-    { title: "Insane Ink", tag: "Contract Artist", media: art("vinyl"),
+    { title: "Catalyst Mobility", tag: "Multimedia Intern<span class=\"tag-2\"><br>September 2026 - Present</span>", media: art("catalyst"),
+      desc: "Graphic design, video, and motion for a clean transportation nonprofit, following a rebrand & merger to expand its national & global mission." },
+    { title: "Human Rights First", tag: "Communications Intern<span class=\"tag-2\"><br>September 2026 - Present</span>", media: art("hrf"),
+      desc: "Visual communications and mission driven storytelling for a nonprofit dedicated to advocating for human rights and democracy worldwide." },
+    { title: "Canopy by Hilton", tag: "Marketing Administrator<span class=\"tag-2\"><br>May 2026 - October 2026</span>", media: art("hotel"),
+      desc: "Marketing and branded visuals supporting the revamp of one of Hilton’s lifestyle hospitality branches as it enters new markets." },
+    { title: "Advanced Fresh Concepts", tag: "Digital Media Intern<span class=\"tag-2\"><br>September 2025 - December 2025</span>", media: art("sushi"),
+      desc: "Digital media and editorial design at the intersection of food service and retail, for the largest U.S. franchisor of supermarket sushi bars." },
+    { title: "Myanmar: An Ongoing Crisis", tag: "December 2025<span class=\"tag-2\"><br>CUNY Queens College</span>", media: art("laptop"),
+      desc: "An interdisciplinary senior thesis translating political research and critical analysis into an interactive, visually driven web experience." },
+    { title: "Ubiq", tag: "UX/UI & Product Lab Intern<span class=\"tag-2\"><br>June 2025 - September 2025</span>", media: art("phone"),
+      desc: "UX/UI design and product design for an emerging tech startup reimagining digital interaction through spatial & social media." },
+    { title: "Asian American Voices Journal", tag: "Publication<span class=\"tag-2\"><br>May 2025</span>", media: art("article"),
+      desc: "Political commentary through a series of mixed-media posters published in a CUNY LaGuardia journal showcasing student artistic & literary works." },
+    { title: "Fellows for Two", tag: "Art Fellow<span class=\"tag-2\"><br>August 2024 - November 2024</span>", media: art("magazine"),
+      desc: "An exploration of human emotions through eccentric & maximalist digital posters, hosted and published by an independent creative community." },
+    { title: "Insane Ink", tag: "Contract Artist<span class=\"tag-2\"><br>June 2022 - June 2025</span>", media: art("vinyl"),
       desc: "Client-driven visual design and artistic production for a Bronx-based creative studio specializing in graphic design, illustration, and animation." },
-    { title: "Beauty Strike", tag: "Digital Creative Assistant", media: art("yoga"),
+    { title: "Beauty Strike", tag: "Digital Creative Assistant<span class=\"tag-2\"><br>October 2021 - May 2022</span>", media: art("yoga"),
       desc: "Digital content and visual branding for a Brooklyn-based beauty and wellness spa rooted in holistic, vegan, and cruelty-free practices." },
-    { title: "Animated Self Portrait", tag: "December 2024<br>CUNY Queens College", media: art("purse"),
+    { title: "Animated Self Portrait", tag: "December 2024<span class=\"tag-2\"><br>CUNY Queens College</span>", media: art("purse"),
       desc: "An exploration of personal identity through a hand-drawn 60-second animated short, developed as a final project in animation." },
-    { title: "A New York Moment", tag: "December 2025<br>CUNY Queens College", media: art("walk"),
-      desc: "A 60-second video edit combining digital graphics and motion design to commemorate Zohran Mamdani’s mayoral election victory." }
+    { title: "A New York Moment", tag: "December 2025<span class=\"tag-2\"><br>CUNY Queens College</span>", media: art("walk"),
+      desc: "A 60-second social video combining digital graphics and motion design to commemorate Zohran Mamdani’s mayoral election victory." }
   ];
   var projects = shapes.slice(0, 12).map(function(s, i){   // 4 x 3 grid
     var n = (i < 9 ? '0' : '') + (i + 1);
