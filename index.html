@@ -74,7 +74,10 @@ h1,h2,h3{font-family:var(--font);font-weight:900;line-height:1.04;margin:0;lette
   background:rgba(251,242,244,.96);
   box-shadow:inset 0 -1px 0 var(--line);
 }
-.topbar-inner{width:min(100%, calc((100vh - var(--grid-h)) * 2));width:min(100%, calc((100svh - var(--grid-h)) * 2));margin:0 auto;padding:0 24px;height:var(--header);display:flex;align-items:center;justify-content:space-between;}
+.topbar-inner{width:min(100%, calc((100vh - var(--grid-h)) * 2));width:min(100%, calc((100svh - var(--grid-h)) * 2));margin:0 auto;padding:0 24px;height:var(--header);display:flex;align-items:center;justify-content:flex-end;}
+/* right-aligned: INDEX, then the EM mark in the corner */
+.topbar-inner nav{order:1;margin-right:15px;}
+.topbar-inner .brandmark{order:2;}
 .brandmark{display:flex;align-items:center;text-decoration:none;}
 .brandmark{font-family:var(--font);font-weight:900;font-size:17px;letter-spacing:.04em;color:var(--accent);line-height:1;}
 .brandmark svg{display:block;width:26px;height:26px;transition:transform .25s var(--ease);}
@@ -718,6 +721,37 @@ body.show-index #trailCanvas{display:none;}
   document.querySelectorAll('.is-pending').forEach(function(a){
     a.addEventListener('click', function(e){ if (a.getAttribute('href') === '#') e.preventDefault(); });
   });
+
+  /* ---------- Contact / Download links sit on the same lines as the bio:
+     email + PDF Portfolio on the "mission-driven" line, connect + Resume on "she moves between",
+     CV on "matter to her" (measured live, so it holds at any width) ---------- */
+  (function(){
+    var bioP = document.querySelector('.about-bio p');
+    var cols = [document.querySelectorAll('#contact .contact-link'), document.querySelectorAll('#download .contact-link')];
+    var PHRASES = ['mission-driven', 'she moves between', 'matter to her'];
+    function lineMid(phrase){
+      var tn = bioP.firstChild, at = tn.textContent.indexOf(phrase);
+      if (at < 0) return null;
+      var r = document.createRange(); r.setStart(tn, at); r.setEnd(tn, at + 1);
+      var b = r.getClientRects()[0]; return b ? (b.top + b.bottom) / 2 : null;
+    }
+    function align(){
+      var side = getComputedStyle(document.querySelector('.about-row')).gridTemplateColumns.split(' ').length >= 3;
+      cols.forEach(function(links){
+        links[0].parentNode.style.gap = side ? '0px' : '';
+        links.forEach(function(a){ a.style.marginTop = ''; });
+        if (!side) return;
+        links.forEach(function(a, k){
+          var want = lineMid(PHRASES[k]); if (want == null) return;
+          var r = a.getBoundingClientRect(), have = (r.top + r.bottom) / 2;
+          a.style.marginTop = Math.max(k ? -10 : -40, want - have) + 'px';
+        });
+      });
+    }
+    align();
+    addEventListener('resize', align);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  })();
 
   /* ---------- Rotating role word ---------- */
   var roles = ['social impact', 'graphic design', 'communications', 'motion & animation'];
