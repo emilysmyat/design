@@ -126,6 +126,13 @@ h1,h2,h3{font-family:var(--font);font-weight:900;line-height:1.04;margin:0;lette
    so a slightly narrower window never leaves a lone word on its own line */
 .about-bio{container-type:inline-size;}
 @container (min-width:740px){ .bio-br{display:inline;} }
+/* the bio always breaks on the same five lines on laptop/desktop screens: each line stays on one row and the
+   text size scales to the column (never above the normal size), so window chrome, tab bars or a slightly
+   different window size can't reflow it */
+@media (min-width:760px){
+  .about-bio .bio-line{display:block;white-space:nowrap;}
+  .about-bio p.bio-fixed{font-size:min(var(--info-size,17px), var(--bio-fit,2.2cqi));}
+}
 @media (min-width:1025px){ .about-bio p{max-width:none;} .about-row{grid-template-columns:minmax(0,3.6fr) minmax(0,1fr) minmax(0,1fr);gap:40px;} }
 
 /* ============ 4x4 GRID ============ */
@@ -385,7 +392,7 @@ body.show-index #trailCanvas{display:none;}
 .role-text{display:inline-block;}
 
 /* ============ FOOTER ============ */
-.site-foot{border-top:1px solid var(--line);}
+
 .foot{width:min(100%, calc((100vh - var(--grid-h)) * 2));width:min(100%, calc((100svh - var(--grid-h)) * 2));margin:0 auto;padding:9px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--font);font-size:12px;line-height:1.4;}
 
 /* ============ MODAL ============
@@ -490,7 +497,7 @@ body.show-index #trailCanvas{display:none;}
       <div class="about-row">
       <div class="about-bio">
         <h2>About</h2>
-        <p>Emily Suu Myatnoe is a multidisciplinary creative moving between corporate polish and mission-driven storytelling. She has never believed that a career has to read like a straight line, and she moves between disciplines on purpose. Her portfolio zigzags between commercial work and projects that matter to her for reasons that have nothing to do with a resume. No matter what, she starts from the same place: who is this for, what do they need to understand, and what is the clearest way to get them there?</p>
+        <p class="bio-fixed"><span class="bio-line">Emily Suu Myatnoe is a multidisciplinary creative moving between corporate polish and mission-driven</span> <span class="bio-line">storytelling. She has never believed that a career has to read like a straight line, and she moves between</span> <span class="bio-line">disciplines on purpose. Her portfolio zigzags between commercial work and projects that matter to her</span> <span class="bio-line">for reasons that have nothing to do with a resume. No matter what, she starts from the same place:</span> <span class="bio-line">who is this for, what do they need to understand, and what is the clearest way to get them there?</span></p>
       </div>
       <div class="contact-col" id="contact">
         <h2>Contact</h2>
@@ -529,12 +536,6 @@ body.show-index #trailCanvas{display:none;}
     </div>
   </section>
 
-  <footer class="site-foot">
-    <div class="foot">
-      <span>© <span id="year"></span> — Portfolio Index</span>
-      <span>Designed &amp; built as a living document</span>
-    </div>
-  </footer>
 
   <!-- ============ INDEX: text-only list of every project (shown at #index) ============ -->
   <section id="index-page" class="index-page" aria-labelledby="indexTitle" hidden>
@@ -568,7 +569,6 @@ body.show-index #trailCanvas{display:none;}
 
 <script>
 (function(){
-  document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ---------- 16 placeholder projects ----------
      Swap `media` for '<img src="images/...">' or a <video> when real assets are ready. */
@@ -611,7 +611,7 @@ body.show-index #trailCanvas{display:none;}
       desc: "An interdisciplinary senior thesis translating political research and critical analysis into an interactive, visually driven web experience." },
     { title: "Ubiq", tag: "UX/UI & Product Lab Intern<span class=\"tag-2\"><br>June 2025 - September 2025</span>", media: art("phone"),
       desc: "UX/UI design and product design for an emerging tech startup reimagining digital interaction through spatial & social media." },
-    { title: "Asian American Voices Journal", tag: "Publication<span class=\"tag-2\"><br>May 2025</span>", media: art("article"),
+    { title: "Asian American Voices Journal", tag: "May 2025<span class=\"tag-2\"><br>Publication</span>", media: art("article"),
       desc: "Political commentary through a series of mixed-media posters published in a CUNY LaGuardia journal showcasing student artistic & literary works." },
     { title: "Fellows for Two", tag: "Art Fellow<span class=\"tag-2\"><br>August 2024 - November 2024</span>", media: art("magazine"),
       desc: "An exploration of human emotions through eccentric & maximalist digital posters, hosted and published by an independent creative community." },
@@ -724,7 +724,8 @@ body.show-index #trailCanvas{display:none;}
   /* ---------- Nav: glow the target heading once the scroll lands ---------- */
   /* ---------- Index page: a text-only list of all 12 projects, shown at #index ---------- */
   var indexList = document.getElementById('indexList'), indexPage = document.getElementById('index-page');
-  FIRST_ROW.concat(LOWER).forEach(function(i, n){
+  /* Index page: newest to oldest (by end date; ties by start date) */
+  [1, 0, 2, 4, 11, 3, 5, 6, 10, 7, 8, 9].forEach(function(i, n){
     var p = projects[i], li = document.createElement('li'); li.className = 'index-item';
     li.innerHTML = '<button type="button" data-index="' + i + '"><span class="index-num">' + (n < 9 ? '0' : '') + (n + 1) + '</span>' +
       '<span class="index-title">' + p.title + '</span><span class="index-tag">' + p.tag + '</span><span class="index-desc">' + p.desc + '</span></button>';
@@ -761,14 +762,15 @@ body.show-index #trailCanvas{display:none;}
   });
 
   /* ---------- Contact / Download links sit on the same lines as the bio:
-     email + PDF Portfolio on the "mission-driven" line, connect + Resume on "she moves between",
+     email + PDF Portfolio on the "mission-driven" line, connect + Resume on "she moves",
      CV on "matter to her" (measured live, so it holds at any width) ---------- */
   (function(){
     var bioP = document.querySelector('.about-bio p');
     var cols = [document.querySelectorAll('#contact .contact-link'), document.querySelectorAll('#download .contact-link')];
-    var PHRASES = ['mission-driven', 'she moves between', 'matter to her'];
+    var PHRASES = ['mission-driven', 'she moves', 'matter to her'];
     function lineMid(phrase){
-      var tn = bioP.firstChild, at = tn.textContent.indexOf(phrase);
+      var tw = document.createTreeWalker(bioP, NodeFilter.SHOW_TEXT), tn, at = -1;
+      while ((tn = tw.nextNode())){ at = tn.textContent.indexOf(phrase); if (at >= 0) break; }
       if (at < 0) return null;
       var r = document.createRange(); r.setStart(tn, at); r.setEnd(tn, at + 1);
       var b = r.getClientRects()[0]; return b ? (b.top + b.bottom) / 2 : null;
@@ -791,12 +793,13 @@ body.show-index #trailCanvas{display:none;}
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
   })();
 
-  /* ---------- Brandmark: always back to the very top (and off the Index page) ---------- */
-  document.querySelector('.brandmark').addEventListener('click', function(e){
+  /* ---------- Brandmark + Index "Back" link: always back to the very top of the home page ---------- */
+  document.querySelectorAll('.brandmark, .index-back').forEach(function(el){ el.addEventListener('click', function(e){
+    var fromIndex = document.body.classList.contains('show-index');
     e.preventDefault();
     if (location.hash){ history.pushState('', document.title, location.pathname + location.search); route(); }
-    scrollTo({ top: 0, behavior: 'smooth' });
-  });
+    scrollTo({ top: 0, behavior: fromIndex ? 'auto' : 'smooth' });
+  }); });
 
   /* ---------- Rotating role word ---------- */
   var roles = ['social impact', 'graphic design', 'communications', 'motion & animation'];
