@@ -598,7 +598,7 @@ body.modal-open .tile-media *, body.modal-open .tile-media{animation-play-state:
 .mac-tools{display:flex;gap:calc(22 * var(--v));color:#6e6e73;}
 .mac-tools svg{width:calc(19 * var(--v));height:calc(19 * var(--v));}
 .mac-scroll{position:relative;inset:auto;flex:1;min-height:0;overflow:hidden;background:#fff;}
-.dev-blog .blog-win{position:relative;width:100%;height:calc(100vh - var(--header) - 96px);height:calc(100svh - var(--header) - 96px);min-height:420px;max-height:980px;}
+.dev-blog .blog-win{position:relative;width:100%;height:calc(var(--mvh100,100vh) - var(--header) - 96px);min-height:420px;max-height:980px;}
 .dev-blog .mac-scr{position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px rgba(20,33,61,.1),0 4px 10px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.04);}
 .dev-blog .mac-scr *{--v:calc(100cqw / 640);}
 .blog-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fff;scrollbar-width:thin;cursor:zoom-in;}
@@ -645,7 +645,7 @@ body.modal-open .tile-media *, body.modal-open .tile-media{animation-play-state:
 .fb-btn:hover{background:var(--ink);color:var(--cream);}
  .g-media.clear img{object-fit:contain;filter:drop-shadow(0 10px 22px rgba(20,33,61,.16));} .g-media.noshadow img{filter:none;}
 .g-car{position:relative;}
-.g-car-track{height:min(calc(100vh - var(--header) - 120px), 1000px);height:min(calc(100svh - var(--header) - 120px), 1000px);padding:14px 0;box-sizing:border-box;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;background:var(--tile);}
+.g-car-track{height:min(calc(var(--mvh100,100vh) - var(--header) - 120px), 1000px);padding:14px 0;box-sizing:border-box;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;background:var(--tile);}
 .g-car-track::-webkit-scrollbar{display:none;}
 .g-car-track img{flex:0 0 100%;width:100%;height:100%;display:block;scroll-snap-align:start;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(20,33,61,.12));}
 .g-car-more{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;box-sizing:border-box;}
@@ -660,7 +660,7 @@ body.modal-open .tile-media *, body.modal-open .tile-media{animation-play-state:
 .g-car-btn[disabled]{opacity:0;pointer-events:none;}
 .g-car-prev{left:10px;} .g-car-next{right:10px;}
 .g-deck{margin:0;}
-.deck{position:relative;transition:height .45s cubic-bezier(.2,.8,.2,1);height:min(calc(100vh - var(--header) - 150px), 640px);height:min(calc(100svh - var(--header) - 150px), 640px);overflow:visible;}
+.deck{position:relative;transition:height .45s cubic-bezier(.2,.8,.2,1);height:min(calc(var(--mvh100,100vh) - var(--header) - 150px), 640px);overflow:visible;}
 .deck-card{position:absolute;left:50%;top:50%;width:auto;height:64%;aspect-ratio:4/5;object-fit:contain;cursor:pointer;
   transform:translate(-50%,-50%);transform-origin:50% 115%;transition:transform .75s cubic-bezier(.22,.61,.36,1), box-shadow .3s;
   box-shadow:0 10px 28px rgba(20,33,61,.22);border-radius:2px;background:var(--cream);}
@@ -730,7 +730,7 @@ div.deck-card .g-car-more-t{font-size:clamp(16px,1.6vw,24px);}
 </style>
 <style id="mockup-rowplay">
 .modal-gallery.g-single{overflow:hidden !important;}
-.modal-gallery.g-single .g-media.g-vid{max-height:calc(100vh - var(--header) - 2 * var(--pad, 40px));max-height:calc(100svh - var(--header) - 2 * var(--pad, 40px));margin:0 auto;}
+.modal-gallery.g-single .g-media.g-vid{max-height:calc(var(--mvh100,100vh) - var(--header) - 2 * var(--pad, 40px));margin:0 auto;}
 body.show-index .topnav a.nav-index{color:var(--accent);}
 body.show-index .topnav a.nav-index::before{background:radial-gradient(ellipse 60% 45% at center, rgba(35,71,217,.55), rgba(35,71,217,0) 75%);}
 .closing .headline{transform:translateY(30px);} .closing #about{transform:translateY(30px);}
@@ -951,6 +951,7 @@ body.show-about #about{padding-top:clamp(28px,6vh,64px) !important;}
 }
 .lens h3::after{opacity:0;transition:opacity .2s var(--ease);}
 .lens:hover h3::after{opacity:1;}
+@media (min-width:901px){ .lens{padding:clamp(22px,2vw,30px) clamp(18px,1.6vw,26px) !important;} .lens p{white-space:nowrap;font-size:15px !important;} }
 #about #download, #about #contact{margin-left:0 !important;}
 </style></head>
 <body>
@@ -1033,7 +1034,7 @@ body.show-about #about{padding-top:clamp(28px,6vh,64px) !important;}
       <div class="about-row">
       <div class="about-bio">
         <h2>About</h2>
-        <p class="bio-fixed"><span class="bio-line">I am a multidisciplinary creative moving between organizational polish and mission-driven storytelling. My portfolio zigzags from structured commercial work, strategic human-centered campaigns, and creative expression projects that have nothing to do with a resume. No matter what, I start from the same place: who is this for, what do they need to understand, and what is the clearest way to get them there?</span></p>
+        <p class="bio-fixed"><span class="bio-line">I am a multidisciplinary creative moving between organizational polish and mission-driven storytelling. My portfolio zigzags from structured commercial work, strategic human-centered campaigns, and creative expression projects, but no matter what, I start from the same place: who is this for, what do they need to understand, and what is the clearest way to get them there?</span></p>
         <p class="bio-more">I am curious about the world around me and the ways in which we represent it. Studying political science, sociology, and design taught me that understanding something and communicating it are two very different, yet deeply connected, skills. My creative practice brings these interests together: sometimes to inform, sometimes to question, and sometimes simply to create.</p>
       </div>
       <div class="contact-col" id="contact">
@@ -2012,22 +2013,54 @@ body.show-about #about{padding-top:clamp(28px,6vh,64px) !important;}
   addEventListener('hashchange', sync); addEventListener('routechange', sync); sync();
 })();
 </script>
-<script id="mockup-aboutalign-js">
-/* About page: slide Contact + Download right so the last letter of "Download" lines up with the X of INDEX */
+<script id="mockup-fit-js">
+/* Keep the project cards and the About page looking like the reference laptop view (about 1680 x 866 CSS px)
+   on every screen wider than half-screen: their contents are scaled as one piece instead of reflowing. */
 (function(){
-  var cols = [document.getElementById('contact'), document.getElementById('download')];
-  function textRight(el){ var r = document.createRange(); r.selectNodeContents(el); var q = r.getClientRects(); return q.length ? q[q.length - 1].right : el.getBoundingClientRect().right; }
-  function align(){
+  var REF_W = 1680, REF_H = 866, HDR = 60;
+  var modal = document.querySelector('.modal'), about = document.getElementById('about');
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function fitModal(){
+    var W = innerWidth, H = innerHeight;
+    if (W < 1101){ modal.style.zoom = ''; modal.style.top = ''; modal.style.removeProperty('--mvh100'); return; }
+    var z = clamp(Math.min(W / REF_W, H / REF_H), .6, 1.6);
+    modal.style.zoom = z; modal.style.top = (HDR / z) + 'px';
+    modal.style.setProperty('--mvh100', (H / z) + 'px');
+  }
+  function textRight(el){ var r = document.createRange(), best = -1e9, tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())){ if (!/\S/.test(n.textContent)) continue; r.selectNodeContents(n); var q = r.getClientRects(); for (var k = 0; k < q.length; k++) best = Math.max(best, q[k].right); }
+    return best; }
+  function alignCols(z){
+    var cols = [document.getElementById('contact'), document.getElementById('download')];
     cols.forEach(function(c){ c.style.transform = ''; });
-    if (!document.body.classList.contains('show-about')) return;
-    var side = matchMedia('(min-width:1025px)').matches;
-    if (!side) return;
-    var idx = document.querySelector('.topnav a.nav-index'), h = cols[1].querySelector('h2');
-    var dx = textRight(idx) - textRight(h);
+    if (!document.body.classList.contains('show-about') || !matchMedia('(min-width:1025px)').matches) return;
+    var home = document.querySelector('.topnav a.nav-home'); if (!home || !home.offsetParent) return;
+    var t = home.firstChild; while (t && t.nodeType !== 3) t = t.firstChild;
+    var r = document.createRange(); r.setStart(t, 0); r.setEnd(t, 1); var hRight = r.getBoundingClientRect().right;   // right edge of the H in HOME
+    var right = Math.max(textRight(cols[0]), textRight(cols[1]));
+    var dx = (hRight - right) / z;
     cols.forEach(function(c){ c.style.transform = 'translateX(' + dx + 'px)'; });
   }
-  addEventListener('resize', align); addEventListener('routechange', function(){ requestAnimationFrame(align); }); addEventListener('hashchange', function(){ requestAnimationFrame(align); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align); align(); setTimeout(align, 60); setTimeout(align, 400);
+  function fitAbout(){
+    about.style.zoom = '';
+    var on = document.body.classList.contains('show-about'), W = innerWidth, H = innerHeight;
+    if (!on){ alignCols(1); return; }
+    if (W < 1101){ alignCols(1); return; }
+    var z = clamp(W / REF_W, .6, 1.6), avail = H - HDR - HDR;   // header + footer
+    for (var k = 0; k < 4; k++){
+      about.style.zoom = z;
+      var h = about.offsetHeight * z;            // visual height
+      if (h <= avail + 1) break;
+      z = clamp(z * avail / h, .5, 1.6);
+    }
+    alignCols(z);
+  }
+  function fit(){ fitModal(); fitAbout(); }
+  addEventListener('resize', fit);
+  addEventListener('routechange', function(){ requestAnimationFrame(fit); });
+  addEventListener('hashchange', function(){ requestAnimationFrame(fit); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit(); setTimeout(fit, 80); setTimeout(fit, 500);
 })();
 </script>
 <script id="mockup-backnav-js">
