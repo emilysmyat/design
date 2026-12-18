@@ -1126,10 +1126,49 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
 .g-deck[data-grid="1"]{position:relative;}
 .g-deck[data-grid="1"] .g-car-count.hint-top{position:absolute;margin:0;white-space:nowrap;transform:translate(-100%,0);padding-top:8px;}
 
-.dev-blog .mac-scr{box-shadow:0 18px 40px rgba(20,33,61,.045),0 4px 10px rgba(0,0,0,.0225),0 0 0 1px rgba(0,0,0,.04) !important;}
+.dev-blog .mac-scr{box-shadow:0 18px 40px rgba(20,33,61,.0585),0 4px 10px rgba(0,0,0,.02925),0 0 0 1px rgba(0,0,0,.04) !important;}
 .g-row.g-rowcap.cen .g-cap{text-align:center;}
 /* Canopy pages 7-12: caption bar lines up with the menu grid above */
 .modal-gallery .g-deck[data-cols] .g-car-bar{width:var(--menu-w,100%);max-width:100%;margin-left:auto;margin-right:auto;}
+
+/* about: three slim flip chips under the bio */
+.chips{display:flex;flex-direction:column;gap:12px;margin-top:22px;width:var(--chip-w,100%);max-width:100%;}
+.lens.chip{padding:0 !important;background:none !important;height:74px;cursor:default;outline:none;position:relative;}
+.chip-in{position:relative;width:100%;height:100%;}
+
+.chip-f, .chip-b{position:absolute;inset:0;display:flex;align-items:center;gap:18px;padding:0 24px;background:#CFE0F3;transition:transform .28s cubic-bezier(.5,0,.75,0) .28s;}
+.chip:nth-child(2) .chip-f{background:#E9F0F8;}
+.chip-b{transform:scaleY(0);background:#14213D;color:#F7F9FC;transition:transform .28s cubic-bezier(.5,0,.75,0);}
+.chip:hover .chip-f, .chip:focus-visible .chip-f{transform:scaleY(0);transition:transform .28s cubic-bezier(.5,0,.75,0);}
+.chip:hover .chip-b, .chip:focus-visible .chip-b{transform:scaleY(1);transition:transform .28s cubic-bezier(.25,1,.5,1) .28s;}
+.chip h3{margin:0;flex:none;width:128px;font-family:var(--font);font-weight:900;font-size:17px;line-height:1.1;color:inherit;}
+.chip-f h3{color:var(--ink);}
+.chip h3::after{content:none !important;}
+.chip-rule{flex:none;width:1.5px;height:34px;background:currentColor;opacity:.55;}
+.chip-f .chip-rule{background:var(--ink);}
+.chip p{margin:0;font-size:15px;line-height:1.3;color:var(--ink);white-space:nowrap;min-width:0;}
+.chip ul{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin:0;padding:0;}
+.chip li{font-size:13px;line-height:1;padding:6px 10px;border:1px solid rgba(247,249,252,.45);border-radius:999px;white-space:nowrap;}
+@media (max-width:1100px){ .lens.chip{height:auto;min-height:74px;} .chip p{white-space:normal;} .chip-f{position:relative;padding:14px 20px;} }
+
+.chip-f, .chip-b{gap:16px !important;padding:0 20px !important;}
+@media (max-width:1500px){ .chip p{font-size:14px;} .chip h3{font-size:16px;width:120px;} .chip li{font-size:12px;padding:5px 8px;} .chip ul{gap:5px 6px;} }
+
+/* slimmer chips, skills separated by dots instead of pills */
+.lens.chip{height:48px !important;}
+.chips{gap:8px !important;}
+.chip-f, .chip-b{padding:0 18px !important;gap:14px !important;}
+.chip h3{font-size:15px !important;line-height:1.05 !important;}
+.chip-rule{height:24px !important;}
+.chip p{font-size:14px !important;}
+.chip ul{gap:0 !important;flex-wrap:nowrap;}
+.chip li{border:0 !important;padding:0 !important;border-radius:0 !important;font-size:13.5px !important;}
+.chip li + li::before{content:'\00B7';margin:0 9px;opacity:.6;}
+@media (max-width:1500px){ .chip li{font-size:12.5px !important;} .chip li + li::before{margin:0 7px;} .chip p{font-size:13.5px !important;} .chip h3{width:112px !important;} }
+@media (max-width:1100px){ .lens.chip{height:auto !important;min-height:48px;} .chip ul{flex-wrap:wrap;} }
+
+#about .about-bio .chip p{font-size:15.5px !important;line-height:1.3 !important;margin:0 !important;max-width:none !important;}
+@media (max-width:1500px){ #about .about-bio .chip p{font-size:14.5px !important;} }
 </style></head>
 <body>
 
@@ -1214,7 +1253,8 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
       <div class="about-bio">
         <h2>About</h2>
         <p class="bio-fixed"><span class="bio-line">I am a multidisciplinary creative moving between organizational polish and mission-driven storytelling. My portfolio zigzags from structured commercial work, strategic human-centered campaigns, and creative expression projects, but no matter what, I start from the same place: who is this for,<br class="lb"> what do they need to understand, and what is the clearest way to get them there?</span></p>
-        <p class="bio-more">I am curious about the world and the ways we represent it. Studying graphic design, sociology,<br class="lb"> and political science taught me that understanding something and communicating it are two<br class="lb"> very different, yet deeply connected, skills. My creative practice brings these interests together:<br class="lb"> sometimes to inform or to question, and sometimes simply to create.</p>
+        <div class="chips"><div class="lens chip" tabindex="0"><div class="chip-in"><div class="chip-f"><h3>Art and<br>Design</h3><i class="chip-rule"></i><p>experimentation and giving abstract ideas a visual form</p></div><div class="chip-b"><h3>Art and<br>Design</h3><i class="chip-rule"></i><ul><li>Adobe Photoshop</li><li>Illustrator</li><li>InDesign</li><li>After Effects</li><li>Motion &amp; Animation</li></ul></div></div></div><div class="lens chip" tabindex="0"><div class="chip-in"><div class="chip-f"><h3>Advocacy<br>&amp; Society</h3><i class="chip-rule"></i><p>understanding and challenging the world through diverse perspectives</p></div><div class="chip-b"><h3>Advocacy<br>&amp; Society</h3><i class="chip-rule"></i><ul><li>Critical Analysis</li><li>Data Visualization</li><li>Social Impact</li><li>Advocacy</li><li>Non-Profit</li></ul></div></div></div><div class="lens chip" tabindex="0"><div class="chip-in"><div class="chip-f"><h3>Communications<br>and Marketing</h3><i class="chip-rule"></i><p>thinking strategically and conveying ideas with intention</p></div><div class="chip-b"><h3>Communications<br>and Marketing</h3><i class="chip-rule"></i><ul><li>Social Media</li><li>Copywriting</li><li>Canva</li><li>CapCut</li><li>E-Newsletters</li><li>Digital Media</li></ul></div></div></div></div>
+        
       </div>
       <div class="contact-col" id="contact">
         <h2>Contact</h2>
@@ -1240,14 +1280,6 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
       </div>
       </div>
     
-      <div class="lenses">
-        
-        <div class="lens-cards">
-          <div class="lens"><h3>Art &amp; Design</h3><p>experimentation and giving abstract ideas<br class="lb2"> a visual form</p></div>
-          <div class="lens"><h3>Advocacy &amp; Society</h3><p>understanding and challenging the world<br class="lb2"> through diverse perspectives</p></div>
-          <div class="lens"><h3>Communications &amp; Marketing</h3><p>thinking strategically and conveying<br class="lb2"> ideas with intention</p></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -2014,7 +2046,7 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
   }); });
 
   /* ---------- Rotating role word ---------- */
-  var roles = ['social impact', 'graphic design', 'communications', 'infographic design', 'motion, video, animation'];
+  var roles = ['social impact', 'graphic design', 'communications', 'infographic design', 'motion and animation'];
   var slot = document.getElementById('roleSlot'), roleText = document.getElementById('roleText'), ri = 0;
   function padX(){ var cs = getComputedStyle(slot); return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); }
   function sizeSlot(animate){
@@ -2358,6 +2390,24 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
     })(performance.now());
   }
   new MutationObserver(function(){ gal.querySelectorAll('svg.afc-anim').forEach(arm); }).observe(gal, { childList: true, subtree: true });
+})();
+</script>
+<script id="mockup-chipw-js">
+/* chips are exactly as wide as the bio's first sentence */
+(function(){
+  function fit(){
+    var p = document.querySelector('#about .about-bio p.bio-fixed'), ch = document.querySelector('#about .chips'); if (!p || !ch || !p.offsetParent) return;
+    var tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, key = 'storytelling.', r = document.createRange();
+    while ((n = tw.nextNode())){ var i = n.textContent.indexOf(key); if (i >= 0){ r.setStart(n, 0); r.setEnd(n, i + key.length); break; } }
+    var rs = r.getClientRects(); if (!rs.length) return;
+    var w = 0; for (var k = 0; k < rs.length; k++) w = Math.max(w, rs[k].right);
+    var z = ch.getBoundingClientRect().width / (ch.offsetWidth || 1) || 1;
+    ch.style.setProperty('--chip-w', ((w - ch.getBoundingClientRect().left) / z) + 'px');
+    ch.querySelectorAll('.chip-f p').forEach(function(q){ q.style.whiteSpace = 'nowrap'; if (q.scrollWidth > q.clientWidth + 1) q.style.whiteSpace = 'normal'; });
+  }
+  addEventListener('resize', function(){ setTimeout(fit, 60); }); addEventListener('hashchange', function(){ setTimeout(fit, 120); });
+  addEventListener('routechange', function(){ setTimeout(fit, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); setTimeout(fit, 300); setTimeout(fit, 900);
 })();
 </script>
 </body>
