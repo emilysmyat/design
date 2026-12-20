@@ -1279,6 +1279,14 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
 .about-card .ac-b{-webkit-font-smoothing:antialiased;}
 .about-card .ac-b > *{position:relative;top:-3px;}
 </style>
+<style id="mockup-typewriter">
+/* rotating role: typed out letter by letter with a blinking caret */
+.role-slot{perspective:none !important;overflow:visible !important;transition:none !important;}
+.role-text{transform:none !important;}
+.role-slot::after{content:'';display:inline-block;width:.07em;height:.8em;margin-left:.05em;vertical-align:-.04em;background:#2347D9;animation:caretBlink 1s steps(1) infinite;}
+#roleSlot.typing::after{animation:none;opacity:1;}
+@keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+</style>
 </head>
 <body>
 
@@ -2202,29 +2210,21 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
   addEventListener('routechange', function(){ requestAnimationFrame(function(){ sizeSlot(false); }); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ sizeSlot(false); });
   addEventListener('resize', function(){ sizeSlot(false); });
-  var canAnim = !!roleText.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function swapRole(){
-    ri = (ri + 1) % roles.length;
-    var from = slot.offsetWidth;
-    if (!slot.offsetParent || !canAnim){
-      roleText.textContent = roles[ri];
-      if (!slot.offsetParent) return;
-      slot.style.transition = 'none'; slot.style.width = from + 'px'; slot.offsetWidth; slot.style.transition = '';
-      sizeSlot(true); return;
-    }
-    /* drum: the word rolls back over the top of a cylinder while the next one rolls up from underneath */
-    var out = roleText.animate([{ transform: 'rotateX(0deg)', opacity: 1 }, { transform: 'rotateX(90deg)', opacity: .35 }],
-                               { duration: 220, easing: 'cubic-bezier(.5,0,.85,.4)', fill: 'forwards' });
-    out.onfinish = function(){
-      roleText.textContent = roles[ri];
-      slot.style.transition = 'none'; slot.style.width = from + 'px'; slot.offsetWidth; slot.style.transition = '';
-      sizeSlot(true);
-      out.cancel();
-      roleText.animate([{ transform: 'rotateX(-90deg)', opacity: .35 }, { transform: 'rotateX(0deg)', opacity: 1 }],
-                       { duration: 340, easing: 'cubic-bezier(.15,.6,.3,1)' });
-    };
+  /* typewriter: each role is typed out, held, backspaced, then the next one is typed */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TYPE = 75, DEL = 38, HOLD = 1500, GAP = 260;
+  function fitNow(){ slot.style.transition = 'none'; slot.style.width = 'auto'; }
+  function setText(t){ roleText.textContent = t || '\u200b'; fitNow(); }
+  function typeWord(w, done){ var n = 0; slot.classList.add('typing'); (function step(){ setText(w.slice(0, ++n)); if (n < w.length) setTimeout(step, TYPE); else { slot.classList.remove('typing'); done(); } })(); }
+  function delWord(w, done){ var n = w.length; slot.classList.add('typing'); (function step(){ setText(w.slice(0, --n)); if (n > 0) setTimeout(step, DEL); else done(); })(); }
+  function cycle(){
+    var w = roles[ri];
+    setTimeout(function(){ delWord(w, function(){ ri = (ri + 1) % roles.length; setTimeout(function(){ typeWord(roles[ri], cycle); }, GAP); }); }, HOLD);
   }
-  setInterval(swapRole, 1550);
+  if (reduce) setInterval(function(){ ri = (ri + 1) % roles.length; setText(roles[ri]); }, 2200);
+  else { cycle(); }
+  /* keep other code from re-fixing the box width */
+  sizeSlot = function(){ slot.style.width = 'auto'; }; fitNow();
 
   /* ---------- Cursor word trail ----------
      Matches the original: small lowercase words dropped right at the cursor tip
