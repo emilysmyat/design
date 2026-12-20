@@ -1393,7 +1393,7 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
       <div class="contact-col" id="download">
         <h2>Download</h2>
         <!-- TODO: replace each href="#" with the document's path, e.g. href="docs/resume.pdf" download -->
-        <a class="contact-link is-pending" href="#"><span>PDF Portfolio</span></a>
+        <a class="contact-link" href="Emily-Suu-Myatnoe-Portfolio.pdf" target="_blank" rel="noopener"><span>PDF Portfolio</span></a>
         <a class="contact-link is-pending" href="#"><span>Resume</span></a>
         <a class="contact-link is-pending" href="#"><span>CV</span></a>
       </div>
@@ -2636,7 +2636,7 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
     v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = mode; v.src = url; pool[url] = v;
     try { v.load(); } catch (e) {}
   }
-  function warmProject(i){ urls(i).forEach(function(u){ warm(u, 'auto'); }); }
+  function warmProject(i){ urls(i).slice(0, 2).forEach(function(u){ warm(u, 'auto'); }); }
   var t = null;
   document.addEventListener('pointerover', function(e){
     var el = e.target.closest && e.target.closest('[data-index]'); if (!el) return;
@@ -2645,7 +2645,7 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
   document.addEventListener('focusin', function(e){ var el = e.target.closest && e.target.closest('[data-index]'); if (el) warmProject(+el.getAttribute('data-index')); });
   document.addEventListener('touchstart', function(e){ var el = e.target.closest && e.target.closest('[data-index]'); if (el) warmProject(+el.getAttribute('data-index')); }, { passive: true });
   function idleMeta(){ if (metaDone) return; metaDone = true; for (var i = 0; i < 12; i++) urls(i).forEach(function(u){ warm(u, 'metadata'); }); }
-  addEventListener('load', function(){ (window.requestIdleCallback || function(f){ setTimeout(f, 1500); })(idleMeta, { timeout: 4000 }); });
+
 })();
 </script>
 <script id="mockup-indexfit-js">
@@ -2691,6 +2691,31 @@ body.show-index .page-back, body.show-about .page-back{display:inline-flex;}
   card.addEventListener('mouseenter', on); card.addEventListener('mouseleave', off);
   card.addEventListener('focus', on); card.addEventListener('blur', off);
   card.addEventListener('touchstart', function(){ card.classList.contains('on') ? off() : on(); }, { passive: true });
+})();
+</script>
+<script id="mockup-perf-js">
+/* smoother cards: videos inside a card only download and play when they are near the visible part of the card,
+   and pause again once scrolled away, so the browser is never decoding several videos the user can't see */
+(function(){
+  var gal = document.getElementById('modalGallery'); if (!gal || !window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      var v = en.target, auto = v.hasAttribute('data-auto') || v.closest('.g-loop') || v.hasAttribute('autoplay');
+      if (en.isIntersecting){
+        if (v.preload !== 'auto'){ v.preload = 'auto'; }
+        if (auto && v.paused && !v.dataset.userPaused){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      } else if (auto && !v.paused){ v.dataset.kick = '1'; v.pause(); setTimeout(function(){ v.dataset.kick = ''; }, 200); }
+    });
+  }, { root: gal, rootMargin: '300px 0px' });
+  function arm(){
+    gal.querySelectorAll('video').forEach(function(v, k){
+      if (v._io) return; v._io = 1;
+      if (k > 1 && !v.closest('.g-single')) v.preload = 'metadata';
+      io.observe(v);
+    });
+    gal.querySelectorAll('img').forEach(function(im){ if (!im.decoding || im.decoding === 'auto') im.decoding = 'async'; });
+  }
+  new MutationObserver(arm).observe(gal, { childList: true, subtree: true });
 })();
 </script>
 </body>
